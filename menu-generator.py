@@ -427,33 +427,15 @@ def print_custom_footer(handle, is_static):
 	# Edit this according to you
 	footer_items = [
 		{
-			"label": "Terminal", 
-			"action": "Execute", 
-			"cmd": "foot", 
-			"icons": ["terminal", "x-terminal-emulator", "org.gnome.Terminal"]
-		},
-		{
-			"label": "Reconfigure", 
-			"action": "Reconfigure", 
-			"cmd": None, 
+			"label": "Reconfigure",
+			"action": "Reconfigure",
+			"cmd": None,
 			"icons": ["system-reboot", "view-refresh", "reload"]
 		},
 		{
-			"label": "Proton VPN", 
-			"action": "Execute", 
-			"cmd": "protonvpn-app", 
-			"icons": ["proton-vpn-logo", "network-vpn", "nm-vpn-standalone-lock"]
-		},
-		{
-			"label": "Background", 
-			"action": "Execute", 
-			"cmd": f"sh -c '{userhome}/.config/rofi/wallselect/wallselect.sh'",
-			"icons": ["preferences-desktop-wallpaper", "wallpaper", "background"]
-		},
-		{
-			"label": "Exit", 
-			"action": "Exit", 
-			"cmd": None, 
+			"label": "Exit",
+			"action": "Exit",
+			"cmd": None,
 			"icons": ["system-log-out", "gnome-logout"]
 		}
 	]
