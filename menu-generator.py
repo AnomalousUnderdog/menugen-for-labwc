@@ -59,7 +59,7 @@ if selected_theme is None:
 if selected_theme is None:
 	selected_theme = "Adwaita"
 
-application_groups = ("AudioVideo", "Development", "Editors",  "Engineering", "Games", "Steam Games", "Heroic Games", "Graphics", "Internet",  "Multimedia", "Office",  "Other",  "Settings", "System",  "Utilities") # enter here new category as you wish, it will be sorted
+application_groups = ("AudioVideo", "Development", "Editors",  "Engineering", "Games", "Steam Games", "Heroic Games", "Graphics", "Internet",  "Multimedia", "Office",  "Other",  "Settings", "System",  "Utilities", "Leave") # enter here new category as you wish, it will be sorted
 group_aliases = {"Audio":"Multimedia","Video":"Multimedia","AudioVideo":"Multimedia","Network":"Internet","Game":"Games", "Utility":"Utilities", "Development":"Editors","GTK":"",  "GNOME":""}
 ignoreList = ("gtk3-icon-browser","evince-previewer", "Ted",  "wingide3.2", "python3.4", "feh","xfce4-power-manager-settings", "picom","compton","yad-icon-browser" )
 prefixes = ("legacy","categories","apps","devices","mimetypes","places","preferences","actions", "status","emblems") #added for prefered icon dirs and sizes. could be gathered automatically but wouldn't be sorted like this
@@ -311,6 +311,8 @@ def process_dtfile(dtf, separate_games, catDict):  # process this file & extract
 				eqi[1] = "Steam Games"
 			if separate_games and this.Exec.startswith("xdg-open heroic://"):
 				eqi[1] = "Heroic Games"
+			if this.Exec.startswith("lxqt-leave"):
+				eqi[1] = "Leave"
 			cats = []
 			dtCats = eqi[1].split(';')
 			for cat in dtCats:
