@@ -293,6 +293,13 @@ def process_dtfile(dtf, separate_games, catDict):  # process this file & extract
 			if which(eqx) == None: # check if program doesn't exist
 				return this
 
+			if execText == "lxqt-sudo -E software-properties-qt":
+				execText = os.path.expandvars("lxqt-sudo env XDG_RUNTIME_DIR=$XDG_RUNTIME_DIR software-properties-qt")
+			elif execText.startswith("pkexec env") and execText.endswith("software-properties-qt") and "XDG_RUNTIME_DIR" not in execText:
+				execText = os.path.expandvars(execText[:10] + " XDG_RUNTIME_DIR=$XDG_RUNTIME_DIR" + execText[10:])
+			elif execText.startswith("lxqt-sudo") and ("software-properties-qt" in execText) and ("env" not in execText):
+				execText = os.path.expandvars(execText[:9] + " env XDG_RUNTIME_DIR=$XDG_RUNTIME_DIR" + execText[9:])
+
 			this.addExec(execText)
 		elif eqi[0] == "Icon":
 			this.addIcon(eqi[1])
